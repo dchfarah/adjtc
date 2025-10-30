@@ -1,0 +1,54 @@
+# ADJTC
+
+## Overview
+ADJTC is a **Spring Boot** application as project for specialization course that provides **REST** services for user management, including CRUD operations and credential validation. It utilizes **Docker** to run a PostgreSQL database and the application.
+
+## Features
+- REST API for managing users
+- User credential validation
+- Email uniqueness checks
+- Pagination support for user retrieval
+- A **Postman** collection for testing
+
+## Technology Stack
+- **Java** (Spring Boot)
+- **PostgreSQL**
+- **Docker**
+
+## Getting Started
+
+### Prerequisites
+- [Docker 28.3.3+](https://docs.docker.com/get-docker/) installed on your machine.
+
+### Installation
+
+1. Clone this repository:
+    ```bash
+    git clone https://github.com/dchfarah/adjtc.git
+    cd adjtc
+    ```
+
+2. Build and run the application using Docker:
+    ```bash
+    docker compose up
+    ```
+   - The application will be accessible at **http://localhost:8080**.
+   - PostgreSQL database will run on **port 5432**.
+
+## API Endpoints
+
+| HTTP Method | Endpoint                                | Description                                  | Possible Responses                                               |
+|-------------|-----------------------------------------|----------------------------------------------|------------------------------------------------------------------|
+| GET         | `/api/v1/users?page={page}&size={size}` | Retrieve all users with pagination          | 200 OK                                                           |
+| GET         | `/api/v1/users?name={name}`             | Search users by NAME                         | 200 OK                                                           |
+| POST        | `/api/v1/users/validate-credentials`    | Validate user credentials                  | 200 OK, 400 Bad Request , 401 Unauthorized                       |
+| POST        | `/api/v1/users`                         | Register a new user                         | 201 Created, 400 Bad Request, 409 Conflict                       |
+| PUT         | `/api/v1/users/{id}`                    | Update user fields                          | 204 No Content, 400 Bad Request, 404 Not Found                   |
+| PUT         | `/api/v1/users/change-password`         | Change user password                        | 204 No Content, 400 Bad Request, 401 Unauthorized, 404 Not Found |
+| DELETE      | `/api/v1/users/{id}`                    | Delete a user by ID                         | 204 No Content, 404 Not Found                                    |
+
+## Postman Collection
+A Postman collection is included to facilitate API testing. Import it into your Postman app and start testing the endpoints.
+
+## License
+This project is licensed under the **Apache 2.0 License**. See the [LICENSE](LICENSE) file for details.
