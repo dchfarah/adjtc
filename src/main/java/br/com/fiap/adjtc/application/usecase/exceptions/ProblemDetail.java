@@ -1,4 +1,4 @@
-package br.com.fiap.adjtc.application.exceptions;
+package br.com.fiap.adjtc.application.usecase.exceptions;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Builder;

@@ -1,6 +1,6 @@
 package br.com.fiap.adjtc.infrastructure.web.controller.handlers;
 
-import br.com.fiap.adjtc.application.exceptions.*;
+import br.com.fiap.adjtc.application.usecase.exceptions.*;
 import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
