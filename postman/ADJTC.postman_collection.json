@@ -1,10 +1,10 @@
 {
 	"info": {
-		"_postman_id": "eac46463-ed2c-4f49-81ba-c4d4f8fb75b7",
+		"_postman_id": "9ca6e10a-1f30-44c8-aebd-3585c8591a01",
 		"name": "ADJTC",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "49032657",
-		"_collection_link": "https://dchfarah-8878987.postman.co/workspace/dchfarah's-Workspace~728c7ae0-b618-46f5-81db-d4216f131ef8/collection/49032657-eac46463-ed2c-4f49-81ba-c4d4f8fb75b7?action=share&source=collection_link&creator=49032657"
+		"_collection_link": "https://dchfarah-8878987.postman.co/workspace/dchfarah's-Workspace~728c7ae0-b618-46f5-81db-d4216f131ef8/collection/49032657-9ca6e10a-1f30-44c8-aebd-3585c8591a01?action=share&source=collection_link&creator=49032657"
 	},
 	"item": [
 		{
@@ -16,7 +16,7 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{baseURL}}/api/v1/users?page=1&size=10",
+							"raw": "{{baseURL}}/api/v1/users?page=0&size=10",
 							"host": [
 								"{{baseURL}}"
 							],
@@ -28,7 +28,7 @@
 							"query": [
 								{
 									"key": "page",
-									"value": "1"
+									"value": "0"
 								},
 								{
 									"key": "size",
@@ -65,13 +65,38 @@
 					"response": []
 				},
 				{
+					"name": "GET Users by login",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/v1/users?login=cmckimm0",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"users"
+							],
+							"query": [
+								{
+									"key": "login",
+									"value": "cmckimm0"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "POST User",
 					"request": {
 						"method": "POST",
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"name\": \"Rockey Goudie\",\n  \"email\": \"rgoudie1@blogs.com\",\n  \"login\": \"rgoudie1\",\n  \"password\": \"$2a$04$bIkOzyMG/jVuMsk5YzRBhOgWt6oVorSsAG/YNjeFBYZfRTgivrPku\",\n  \"last_modification_date\": \"2025-08-26\",\n  \"address\": \"6 Chive Way\",\n  \"user_role\": \"CLIENT\"\n}",
+							"raw": "{\n  \"name\": \"Rockey Goudie\",\n  \"email\": \"rgoudie1@blogs.com\",\n  \"login\": \"rgoudie1\",\n  \"password\": \"$2a$04$bIkOzyMG/jVuMsk5YzRBhOgWt6oVorSsAG/YNjeFBYZfRTgivrPku\",\n  \"address\": \"6 Chive Way\",\n  \"user_type\": \"CLIENT\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -99,7 +124,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"name\": \"Karna Gumb\",\n  \"email\": \"cmckimm0@cafepress.com\",\n  \"login\": \"kgumb0\",\n  \"password\": \"$2a$04$fvoTwso3x8SEN5i5k3cwAeJ9zd9U3/.cOJEdTpy.VVyGDaF0lbHJK\",\n  \"last_modification_date\": \"2025-06-03\",\n  \"address\": \"84511 Buell Way\",\n  \"user_role\": \"CLIENT\"\n}",
+							"raw": "{\n  \"name\": \"Karna Gumb\",\n  \"email\": \"cmckimm0@cafepress.com\",\n  \"login\": \"kgumb0\",\n  \"password\": \"$2a$04$fvoTwso3x8SEN5i5k3cwAeJ9zd9U3/.cOJEdTpy.VVyGDaF0lbHJK\",\n  \"last_modification_date\": \"2025-06-03\",\n  \"address\": \"84511 Buell Way\",\n  \"user_type\": \"CLIENT\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -127,7 +152,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"name\": \"Karna Gumb\",\n  \"email\": \"kgumb0@youtube.com\",\n  \"login\": \"kgumb0\",\n  \"password\": \"$2a$04$fvoTwso3x8SEN5i5k3cwAeJ9zd9U3/.cOJEdTpy.VVyGDaF0lbHJK\",\n  \"last_modification_date\": \"2025-06-03\",\n  \"user_role\": \"CLIENT\"\n}",
+							"raw": "{\n  \"name\": \"Karna Gumb\",\n  \"email\": \"kgumb0@youtube.com\",\n  \"login\": \"kgumb0\",\n  \"password\": \"$2a$04$fvoTwso3x8SEN5i5k3cwAeJ9zd9U3/.cOJEdTpy.VVyGDaF0lbHJK\",\n  \"last_modification_date\": \"2025-06-03\",\n  \"user_type\": \"CLIENT\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -149,12 +174,21 @@
 					"response": []
 				},
 				{
-					"name": "DELETE User by id",
+					"name": "POST User credentials validation",
 					"request": {
-						"method": "DELETE",
+						"method": "POST",
 						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"login\": \"dwaind1\",\n    \"password\": \"password\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
 						"url": {
-							"raw": "{{baseURL}}/api/v1/users/1",
+							"raw": "{{baseURL}}/api/v1/users/validate-credentials",
 							"host": [
 								"{{baseURL}}"
 							],
@@ -162,7 +196,7 @@
 								"api",
 								"v1",
 								"users",
-								"1"
+								"validate-credentials"
 							]
 						}
 					},
@@ -256,42 +290,13 @@
 					"response": []
 				},
 				{
-					"name": "POST User credentials validation",
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"login\": \"dwaind1\",\n    \"password\": \"password\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{baseURL}}/api/v1/users/validate-credentials",
-							"host": [
-								"{{baseURL}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"validate-credentials"
-							]
-						}
-					},
-					"response": []
-				},
-				{
 					"name": "PUT User other fields",
 					"request": {
 						"method": "PUT",
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"name\": \"Israel Emlen\",\n    \"address\": \"2344 6th Trail\",\n    \"user_role\": \"OWNER\"\n}",
+							"raw": "{\n    \"name\": \"Israel Emlen\",\n    \"address\": \"2344 6th Trail\",\n    \"user_type\": \"OWNER\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -320,7 +325,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"address\": \"2344 6th Trail\",\n    \"user_role\": \"OWNER\"\n}",
+							"raw": "{\n    \"address\": \"2344 6th Trail\",\n    \"user_type\": \"OWNER\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -336,6 +341,717 @@
 								"api",
 								"v1",
 								"users",
+								"3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PUT User new user type",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"login\": \"rgoudie1\",\n    \"user_type_name\": \"OWNER\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/users/change-user-type",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"change-user-type"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PUT User new user type (error case - user type not found)",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"login\": \"rgoudie1\",\n    \"user_type_name\": \"CHEF\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/users/change-user-type",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"change-user-type"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DELETE User by id",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/v1/users/4",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"4"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "restaurants",
+			"item": [
+				{
+					"name": "GET Restaurants",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/v1/restaurants?page=0&size=10",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"restaurants"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET Restaurant by id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/v1/restaurants/1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"restaurants",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST Restaurant",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Spice of India\",\n    \"address\": \"567 Pine Boulevard, Houston, TX 77002\",\n    \"cuisine_type\": \"Indian\",\n    \"opening_hours\": \"15:45 - 21:50\",\n    \"owner_id\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/restaurants",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"restaurants"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST Restaurant (error case - required field 'name' not informed)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"address\":\"567 Pine Boulevard, Houston, TX 77002\",\n  \"cuisine_type\":\"Indian\",\n  \"opening_hours\":\"15:45 - 21:50\",\n  \"owner_id\":1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/restaurants",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"restaurants"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST Restaurant (error case - invalid user type for the specified restaurant owner)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Spice of India\",\n    \"address\": \"567 Pine Boulevard, Houston, TX 77002\",\n    \"cuisine_type\": \"Indian\",\n    \"opening_hours\": \"15:45 - 21:50\",\n    \"owner_id\": 2\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/restaurants",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"restaurants"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PUT Restaurant other fields",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Spice of India\",\n    \"address\": \"543 Pine Boulevard, Houston, TX 76002\",\n    \"cuisine_type\": \"Indian\",\n    \"opening_hours\": \"15:45 - 21:55\",\n    \"owner_id\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/restaurants/4",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"restaurants",
+								"4"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PUT Restaurant other fields (error case - required field 'address' not informed)",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Spice of India\",\n    \"cuisine_type\": \"Indian\",\n    \"opening_hours\": \"15:45 - 21:55\",\n    \"owner_id\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/restaurants/4",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"restaurants",
+								"4"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PUT Restaurant other fields (error case - invalid user type for the specified restaurant owner)",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Spice of India\",\n    \"address\": \"543 Pine Boulevard, Houston, TX 76002\",\n    \"cuisine_type\": \"Indian\",\n    \"opening_hours\": \"15:45 - 21:55\",\n    \"owner_id\": 2\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/restaurants/4",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"restaurants",
+								"4"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DELETE Restaurant by id",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/v1/restaurants/4",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"restaurants",
+								"4"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "menu items",
+			"item": [
+				{
+					"name": "GET Menu items",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/v1/menu-items?page=0&size=10",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"menu-items"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET Menu item by id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/v1/menu-items/1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"menu-items",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST Menu item",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Caesar Salad\",\n    \"description\": \"Crisp romaine lettuce, homemade croutons, shaved Parmesan, and classic Caesar dressing.\",\n    \"price\": 11.95,\n    \"available_in_restaurant_only\": false,\n    \"photo\": \"/app/shared_files/photos/dishes/8937732.jpg\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/menu-items",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"menu-items"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST Menu item (error case - required field 'photo' not informed)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Caesar Salad\",\n    \"description\": \"Crisp romaine lettuce, homemade croutons, shaved Parmesan, and classic Caesar dressing.\",\n    \"price\": 11.95,\n    \"available_in_restaurant_only\": false\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/menu-items",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"menu-items"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PUT Menu item other fields",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Caesar Salad\",\n    \"description\": \"Crisp romaine lettuce, homemade croutons, shaved Parmesan, and classic Caesar dressing and grilled chicken\",\n    \"price\": 17.95,\n    \"available_in_restaurant_only\": true,\n    \"photo\": \"/app/shared_files/photos/dishes/8985732.jpg\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/menu-items/4",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"menu-items",
+								"4"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PUT Menu item other fields (error case - required field 'description' not informed)",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Caesar Salad\",\n    \"price\": 17.95,\n    \"available_in_restaurant_only\": true,\n    \"photo\": \"/app/shared_files/photos/dishes/8985732.jpg\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/menu-items/4",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"menu-items",
+								"4"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PUT Menu item other fields (error case - menu item not found)",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Caesar Salad\",\n    \"description\": \"Crisp romaine lettuce, homemade croutons, shaved Parmesan, and classic Caesar dressing and grilled chicken\",\n    \"price\": 17.95,\n    \"available_in_restaurant_only\": true,\n    \"photo\": \"/app/shared_files/photos/dishes/8985732.jpg\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/menu-items/99",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"menu-items",
+								"99"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DELETE Menu item by id",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/v1/menu-items/4",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"menu-items",
+								"4"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "user types",
+			"item": [
+				{
+					"name": "GET User types",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/v1/user-types",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"user-types"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET User type by id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/v1/user-types/id/1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"user-types",
+								"id",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET User type by name",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/v1/user-types/name/OWNER",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"user-types",
+								"name",
+								"OWNER"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST User type",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"CHEF\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/user-types",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"user-types"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST User type (error case - duplicated name)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"CHEF\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/user-types",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"user-types"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PUT User type new name",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"MANAGER\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/v1/user-types/3",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"user-types",
+								"3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DELETE User type by id",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/api/v1/user-types/3",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"user-types",
 								"3"
 							]
 						}

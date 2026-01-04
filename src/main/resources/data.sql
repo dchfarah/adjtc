@@ -3,9 +3,9 @@ INSERT INTO user_types (name) VALUES ('OWNER') ON CONFLICT DO NOTHING;
 INSERT INTO user_types (name) VALUES ('CLIENT') ON CONFLICT DO NOTHING;
 
 -- users
-INSERT INTO users (name, email, login, password, last_modification_date, address, user_role) VALUES ('Corby McKimm', 'cmckimm0@cafepress.com', 'cmckimm0', '$2a$10$6xt2UI/0lX8aKWhM52JaQe7Gtq7HA8/aLRerm8uz6p4DgLpFyXevK', '2025-08-05', '5 Charing Cross Circle', 'OWNER') ON CONFLICT DO NOTHING;
-INSERT INTO users (name, email, login, password, last_modification_date, address, user_role) VALUES ('Doroteya Waind', 'dwaind1@chicagotribune.com', 'dwaind1', '$2a$10$6xt2UI/0lX8aKWhM52JaQe7Gtq7HA8/aLRerm8uz6p4DgLpFyXevK', '2025-10-20', '219 Fordem Alley', 'CLIENT') ON CONFLICT DO NOTHING;
-INSERT INTO users (name, email, login, password, last_modification_date, address, user_role) VALUES ('Horten Verey', 'hverey2@china.com.cn', 'hverey2', '$2a$10$6xt2UI/0lX8aKWhM52JaQe7Gtq7HA8/aLRerm8uz6p4DgLpFyXevK', '2025-02-14', '73 Forest Run Trail', 'CLIENT') ON CONFLICT DO NOTHING;
+INSERT INTO users (name, email, login, password, created_at, updated_at, address, user_type_id) VALUES ('Corby McKimm', 'cmckimm0@cafepress.com', 'cmckimm0', '$2a$10$6xt2UI/0lX8aKWhM52JaQe7Gtq7HA8/aLRerm8uz6p4DgLpFyXevK', '2025-08-05 00:00:00', null, '5 Charing Cross Circle', 1) ON CONFLICT DO NOTHING;
+INSERT INTO users (name, email, login, password, created_at, updated_at, address, user_type_id) VALUES ('Doroteya Waind', 'dwaind1@chicagotribune.com', 'dwaind1', '$2a$10$6xt2UI/0lX8aKWhM52JaQe7Gtq7HA8/aLRerm8uz6p4DgLpFyXevK', '2025-10-20 13:27:41', null, '219 Fordem Alley', 2) ON CONFLICT DO NOTHING;
+INSERT INTO users (name, email, login, password, created_at, updated_at, address, user_type_id) VALUES ('Horten Verey', 'hverey2@china.com.cn', 'hverey2', '$2a$10$6xt2UI/0lX8aKWhM52JaQe7Gtq7HA8/aLRerm8uz6p4DgLpFyXevK', '2025-02-14 07:45:21', null, '73 Forest Run Trail', 2) ON CONFLICT DO NOTHING;
 
 -- menu_items
 INSERT INTO menu_items (name, description, price, available_in_restaurant_only, photo) VALUES ('Onion Rings', 'This classic fast-food and pub favorite features a satisfying contrast between the crunchy, savory exterior and the sweet, tender onion interior.', 7.99, false, '/app/shared_files/photos/dishes/8938232.jpg') ON CONFLICT DO NOTHING;
