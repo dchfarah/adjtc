@@ -104,5 +104,23 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(problemDetail);
     }
+
+    @ExceptionHandler(UserTypeNameAlreadyExistsException.class)
+    public ResponseEntity<ProblemDetail> handleUserTypeAlreadyExistsException(
+            UserTypeNameAlreadyExistsException userTypeNameAlreadyExistsException,
+            WebRequest webRequest
+    ) {
+        var baseURL = ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString();
+
+        ProblemDetail problemDetail = ProblemDetail.builder()
+                .type(baseURL + "/probs/user-type-already-exists")
+                .title("User Type Already Registered")
+                .status(HttpStatus.CONFLICT)
+                .detail(userTypeNameAlreadyExistsException.getMessage())
+                .instance(webRequest.getDescription(false))
+                .build();
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(problemDetail);
+    }
 }
 
