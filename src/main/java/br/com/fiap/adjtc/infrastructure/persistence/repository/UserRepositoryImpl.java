@@ -1,6 +1,7 @@
-package br.com.fiap.adjtc.repositories;
+package br.com.fiap.adjtc.infrastructure.persistence.repository;
 
-import br.com.fiap.adjtc.entities.User;
+import br.com.fiap.adjtc.domain.model.User;
+import br.com.fiap.adjtc.domain.repository.UserRepository;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 

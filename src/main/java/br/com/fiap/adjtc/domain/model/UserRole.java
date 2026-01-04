@@ -1,4 +1,4 @@
-package br.com.fiap.adjtc.entities;
+package br.com.fiap.adjtc.domain.model;
 
 public enum UserRole {
     OWNER,

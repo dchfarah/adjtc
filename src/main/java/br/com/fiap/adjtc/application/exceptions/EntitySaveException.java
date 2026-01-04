@@ -1,4 +1,4 @@
-package br.com.fiap.adjtc.services.exceptions;
+package br.com.fiap.adjtc.application.exceptions;
 
 public class EntitySaveException extends RuntimeException {
     public EntitySaveException(String message) {

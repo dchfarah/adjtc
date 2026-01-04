@@ -1,6 +1,6 @@
-package br.com.fiap.adjtc.repositories;
+package br.com.fiap.adjtc.domain.repository;
 
-import br.com.fiap.adjtc.entities.User;
+import br.com.fiap.adjtc.domain.model.User;
 
 import java.util.List;
 import java.util.Optional;

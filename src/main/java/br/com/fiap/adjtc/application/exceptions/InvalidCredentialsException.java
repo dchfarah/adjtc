@@ -1,4 +1,4 @@
-package br.com.fiap.adjtc.services.exceptions;
+package br.com.fiap.adjtc.application.exceptions;
 
 public class InvalidCredentialsException extends RuntimeException {
     public InvalidCredentialsException(String message) {

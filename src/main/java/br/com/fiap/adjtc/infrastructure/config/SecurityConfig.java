@@ -1,4 +1,4 @@
-package br.com.fiap.adjtc.config;
+package br.com.fiap.adjtc.infrastructure.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

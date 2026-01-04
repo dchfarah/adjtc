@@ -1,4 +1,4 @@
-package br.com.fiap.adjtc.dtos;
+package br.com.fiap.adjtc.infrastructure.web.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;

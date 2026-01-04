@@ -1,4 +1,4 @@
-package br.com.fiap.adjtc.dtos;
+package br.com.fiap.adjtc.infrastructure.web.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;

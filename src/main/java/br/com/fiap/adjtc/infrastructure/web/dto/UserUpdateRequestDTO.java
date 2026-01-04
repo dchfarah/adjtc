@@ -1,6 +1,6 @@
-package br.com.fiap.adjtc.dtos;
+package br.com.fiap.adjtc.infrastructure.web.dto;
 
-import br.com.fiap.adjtc.entities.UserRole;
+import br.com.fiap.adjtc.domain.model.UserRole;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;

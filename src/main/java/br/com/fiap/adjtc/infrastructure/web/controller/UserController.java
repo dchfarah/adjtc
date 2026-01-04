@@ -1,11 +1,11 @@
-package br.com.fiap.adjtc.controllers;
+package br.com.fiap.adjtc.infrastructure.web.controller;
 
-import br.com.fiap.adjtc.dtos.UserChangePasswordRequestDTO;
-import br.com.fiap.adjtc.dtos.UserCredentialsRequestDTO;
-import br.com.fiap.adjtc.dtos.UserRequestDTO;
-import br.com.fiap.adjtc.dtos.UserUpdateRequestDTO;
-import br.com.fiap.adjtc.entities.User;
-import br.com.fiap.adjtc.services.UserService;
+import br.com.fiap.adjtc.infrastructure.web.dto.UserChangePasswordRequestDTO;
+import br.com.fiap.adjtc.infrastructure.web.dto.UserCredentialsRequestDTO;
+import br.com.fiap.adjtc.infrastructure.web.dto.UserRequestDTO;
+import br.com.fiap.adjtc.infrastructure.web.dto.UserUpdateRequestDTO;
+import br.com.fiap.adjtc.domain.model.User;
+import br.com.fiap.adjtc.application.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;

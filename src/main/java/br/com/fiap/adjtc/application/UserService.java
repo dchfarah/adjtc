@@ -1,15 +1,15 @@
-package br.com.fiap.adjtc.services;
+package br.com.fiap.adjtc.application;
 
-import br.com.fiap.adjtc.dtos.UserChangePasswordRequestDTO;
-import br.com.fiap.adjtc.dtos.UserCredentialsRequestDTO;
-import br.com.fiap.adjtc.dtos.UserRequestDTO;
-import br.com.fiap.adjtc.dtos.UserUpdateRequestDTO;
-import br.com.fiap.adjtc.entities.User;
-import br.com.fiap.adjtc.repositories.UserRepository;
-import br.com.fiap.adjtc.services.exceptions.EmailAlreadyInUseException;
-import br.com.fiap.adjtc.services.exceptions.EntitySaveException;
-import br.com.fiap.adjtc.services.exceptions.InvalidCredentialsException;
-import br.com.fiap.adjtc.services.exceptions.ResourceNotFoundException;
+import br.com.fiap.adjtc.infrastructure.web.dto.UserChangePasswordRequestDTO;
+import br.com.fiap.adjtc.infrastructure.web.dto.UserCredentialsRequestDTO;
+import br.com.fiap.adjtc.infrastructure.web.dto.UserRequestDTO;
+import br.com.fiap.adjtc.infrastructure.web.dto.UserUpdateRequestDTO;
+import br.com.fiap.adjtc.domain.model.User;
+import br.com.fiap.adjtc.domain.repository.UserRepository;
+import br.com.fiap.adjtc.application.exceptions.EmailAlreadyInUseException;
+import br.com.fiap.adjtc.application.exceptions.EntitySaveException;
+import br.com.fiap.adjtc.application.exceptions.InvalidCredentialsException;
+import br.com.fiap.adjtc.application.exceptions.ResourceNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
