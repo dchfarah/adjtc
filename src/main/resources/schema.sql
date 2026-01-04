@@ -13,3 +13,12 @@ CREATE TABLE IF NOT EXISTS users (
     address TEXT NOT NULL,
     user_role VARCHAR(30) NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS menu_items (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    available_in_restaurant_only BOOLEAN NOT NULL DEFAULT FALSE,
+    photo VARCHAR(512)
+);
