@@ -10,3 +10,8 @@ INSERT INTO users (name, email, login, password, last_modification_date, address
 INSERT INTO menu_items (name, description, price, available_in_restaurant_only, photo) VALUES ('Onion Rings', 'This classic fast-food and pub favorite features a satisfying contrast between the crunchy, savory exterior and the sweet, tender onion interior.', 7.99, false, '/app/shared_files/photos/dishes/8938232.jpg') ON CONFLICT DO NOTHING;
 INSERT INTO menu_items (name, description, price, available_in_restaurant_only, photo) VALUES ('Bruschetta', 'Bruschetta is a classic Italian antipasto (appetizer) of grilled or toasted bread rubbed with garlic, drizzled with olive oil, and seasoned with salt.', 10.35, false, '/app/shared_files/photos/dishes/8985732.jpg') ON CONFLICT DO NOTHING;
 INSERT INTO menu_items (name, description, price, available_in_restaurant_only, photo) VALUES ('Grilled Salmon', 'Grilled Salmon is a dish featuring a salmon fillet that has been cooked by direct heat on a grill, which imparts a distinct smoky, charred flavor and produces a crispy exterior with a tender, flaky interior.', 28.39, true, '/app/shared_files/photos/dishes/8870932.jpg') ON CONFLICT DO NOTHING;
+
+-- restaurants
+INSERT INTO restaurants (name, address, cuisine_type, opening_hours, owner_id) VALUES ('GustoGiallo', '8 Utah Avenue', 'Italian', '08:30 - 15:30', 1) ON CONFLICT DO NOTHING;
+INSERT INTO restaurants (name, address, cuisine_type, opening_hours, owner_id) VALUES ('Uncle Sam''s Eats', '34 Oxford Terrace', 'American', '10:45 - 18:50', 1) ON CONFLICT DO NOTHING;
+INSERT INTO restaurants (name, address, cuisine_type, opening_hours, owner_id) VALUES ('Tropical Taste', '4686 Forest Dale Park', 'Brazilian', '11:10 - 23:45', 1) ON CONFLICT DO NOTHING;

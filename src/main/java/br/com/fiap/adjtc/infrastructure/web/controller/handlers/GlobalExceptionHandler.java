@@ -122,5 +122,23 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.CONFLICT).body(problemDetail);
     }
+
+    @ExceptionHandler(OwnerRequiredException.class)
+    public ResponseEntity<ProblemDetail> handleOwnerRequiredException(
+            OwnerRequiredException ownerRequiredException,
+            WebRequest webRequest
+    ) {
+        var baseURL = ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString();
+
+        ProblemDetail problemDetail = ProblemDetail.builder()
+                .type(baseURL + "/probs/user-type-not-allowed")
+                .title("User type must be OWNER")
+                .status(HttpStatus.BAD_REQUEST)
+                .detail(ownerRequiredException.getMessage())
+                .instance(webRequest.getDescription(false))
+                .build();
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(problemDetail);
+    }
 }
 

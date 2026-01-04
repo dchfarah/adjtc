@@ -22,3 +22,14 @@ CREATE TABLE IF NOT EXISTS menu_items (
     available_in_restaurant_only BOOLEAN NOT NULL DEFAULT FALSE,
     photo VARCHAR(512)
 );
+
+CREATE TABLE IF NOT EXISTS restaurants (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    address VARCHAR(255) NOT NULL,
+    cuisine_type VARCHAR(100) NOT NULL,
+    opening_hours VARCHAR(255),
+    owner_id INT NOT NULL,
+
+    CONSTRAINT fk_restaurants_owner FOREIGN KEY (owner_id) REFERENCES users(id) ON DELETE CASCADE
+);
