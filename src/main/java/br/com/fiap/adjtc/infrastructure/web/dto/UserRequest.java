@@ -1,12 +1,11 @@
 package br.com.fiap.adjtc.infrastructure.web.dto;
 
-import br.com.fiap.adjtc.domain.model.UserRole;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 
-public record UserRequestDTO(
+public record UserRequest(
 
         @Schema(description = "Name of the user")
         @NotNull(message = "The name is required")
@@ -29,9 +28,8 @@ public record UserRequestDTO(
         @NotNull(message = "The address is required")
         String address,
 
-        @Schema(description = "The role that the user will be on the system")
-        @NotNull(message = "The user's role must be informed")
-        @JsonProperty("user_role")
-        UserRole userRole
+        @Schema(description = "The type that the user will be on the system")
+        @JsonProperty("user_type")
+        String userType
 ) {
 }

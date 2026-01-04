@@ -140,5 +140,22 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(problemDetail);
     }
-}
 
+    @ExceptionHandler(LoginAlreadyInUseException.class)
+    public ResponseEntity<ProblemDetail> handleLoginAlreadyInUseException(
+            LoginAlreadyInUseException loginAlreadyInUseException,
+            WebRequest webRequest
+    ) {
+        var baseURL = ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString();
+
+        ProblemDetail problemDetail = ProblemDetail.builder()
+                .type(baseURL + "/probs/login-already-in-use")
+                .title("Email Already in Use")
+                .status(HttpStatus.CONFLICT)
+                .detail(loginAlreadyInUseException.getMessage())
+                .instance(webRequest.getDescription(false))
+                .build();
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(problemDetail);
+    }
+}

@@ -2,7 +2,7 @@ package br.com.fiap.adjtc.domain.model;
 
 import lombok.*;
 
-import java.sql.Date;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -17,7 +17,8 @@ public class User {
     private String email;
     private String login;
     private String password;
-    private Date lastModificationDate;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
     private String address;
-    private UserRole userRole;
+    private UserType userType;
 }

@@ -9,9 +9,12 @@ CREATE TABLE IF NOT EXISTS users (
     email VARCHAR(255) UNIQUE NOT NULL,
     login VARCHAR(100) UNIQUE NOT NULL,
     password VARCHAR(255) NOT NULL,
-    last_modification_date DATE DEFAULT CURRENT_DATE,
+    created_at TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITHOUT TIME ZONE,
     address TEXT NOT NULL,
-    user_role VARCHAR(30) NOT NULL
+    user_type_id INT,
+
+    CONSTRAINT fk_users_user_type FOREIGN KEY (user_type_id) REFERENCES user_types(id) ON DELETE RESTRICT
 );
 
 CREATE TABLE IF NOT EXISTS menu_items (

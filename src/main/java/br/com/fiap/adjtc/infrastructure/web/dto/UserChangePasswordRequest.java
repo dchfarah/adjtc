@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 
-public record UserChangePasswordRequestDTO(
+public record UserChangePasswordRequest(
         @Schema(description = "User login for change password")
         @NotNull(message = "The login is required")
         String login,
